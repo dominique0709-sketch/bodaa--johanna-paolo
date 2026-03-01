@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boda Johanna & Paolo</title>
+
+<style>
+body{
+margin:0;
+font-family: 'Georgia', serif;
+background:#f4efe8;
+color:#4a4a4a;
+text-align:center;
+overflow-x:hidden;
+}
+.section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+}
+.heart{
+font-size:70px;
+cursor:pointer;
+animation:latido 1.8s infinite;
+color:#b8a38f;
+}
+@keyframes latido{
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+.hidden{display:none;}
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+max-width:350px;
+}
+.button{
+margin-top:20px;
+padding:12px 28px;
+border:none;
+background:#b8a38f;
+color:white;
+border-radius:30px;
+font-size:15px;
+cursor:pointer;
+}
+.button:hover{
+background:#a68f7b;
+}
+.hero{
+background:url('https://via.placeholder.com/800x1200') center/cover no-repeat;
+position:relative;
+color:white;
+}
+.hero::before{
+content:"";
+position:absolute;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.35);
+}
+.hero-content{
+position:relative;
+z-index:2;
+}
+.countdown{
+font-size:28px;
+margin-top:15px;
+letter-spacing:2px;
+}
+.info{
+padding:60px 20px;
+background:#ffffff;
+}
+h2{
+font-weight:normal;
+letter-spacing:3px;
+margin-top:60px;
+}
+.gallery img{
+width:85%;
+max-width:320px;
+border-radius:15px;
+margin:15px 0;
+}
+input, textarea{
+width:90%;
+padding:12px;
+margin:12px 0;
+border-radius:10px;
+border:1px solid #ddd;
+font-family:inherit;
+}
+.option-btn{
+display:block;
+margin:10px auto;
+width:85%;
+padding:14px;
+border-radius:30px;
+border:none;
+background:#b8a38f;
+color:white;
+cursor:pointer;
+font-size:15px;
+}
+.small{
+font-size:14px;
+margin-top:40px;
+opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="section" id="inicio">
+<div class="heart" onclick="mostrarCarta()">♡</div>
+<p>Toca el corazón para abrir</p>
+</div>
+
+<div class="section hidden" id="carta">
+<div class="card">
+<h2>Boda de Johanna & Paolo</h2>
+<button class="button" onclick="abrirInvitacion()">Abrir</button>
+</div>
+</div>
+
+<div class="section hero hidden" id="hero">
+<div class="hero-content">
+<h1>Faltan</h1>
+<div class="countdown" id="countdown"></div>
+</div>
+</div>
+
+<div class="info hidden" id="contenido">
+<h2>Ceremonia</h2>
+<p>Sábado XX de Noviembre</p>
+<p>Salón de Eventos XXXX</p>
+<a href="https://www.google.com/maps" target="_blank">
+<button class="button">Cómo llegar</button>
+</a>
+
+<h2>Retrato de nuestro amor</h2>
+<div class="gallery">
+<img src="https://via.placeholder.com/300">
+<img src="https://via.placeholder.com/300">
+</div>
+
+<h2>Música</h2>
+<p>¿Cuál es la canción que no puede faltar?</p>
+<input type="text" placeholder="Sugerir canción">
+
+<h2>Tips y notas</h2>
+<p>• Ser puntuales<br>
+• Confirmar asistencia antes de la fecha<br>
+• Llevar abrigo para disfrutar de los espacios exteriores
+</p>
+
+<h2>Regalos</h2>
+<p>Para quienes deseen hacer un regalo en efectivo, contaremos con una cuenta bancaria.</p>
+<p>Datos: XXX XXXX</p>
+
+<h2>Confirmación</h2>
+<button class="option-btn">Sí, confirmo</button>
+<button class="option-btn">No puedo asistir</button>
+<textarea placeholder="Información importante (ej: soy vegetariano)"></textarea>
+
+<p class="small">Con amor, Johanna & Paolo</p>
+
+</div>
+
+<script>
+var fechaEvento = new Date("2026-11-20 18:00:00").getTime();
+
+function mostrarCarta(){
+document.getElementById("inicio").classList.add("hidden");
+document.getElementById("carta").classList.remove("hidden");
+}
+
+function abrirInvitacion(){
+document.getElementById("carta").classList.add("hidden");
+document.getElementById("hero").classList.remove("hidden");
+document.getElementById("contenido").classList.remove("hidden");
+}
+
+setInterval(function(){
+var ahora = new Date().getTime();
+var distancia = fechaEvento - ahora;
+var dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+
+if(distancia > 0){
+document.getElementById("countdown").innerHTML = dias + " días";
+}else{
+document.getElementById("countdown").innerHTML = "¡Es hoy!";
+}
+}, 1000);
+</script>
+
+</body>
+</html>
